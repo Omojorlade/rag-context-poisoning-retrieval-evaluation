@@ -1,0 +1,2 @@
+condition,clean_chunks,clean_unique_docs,added_rows,poison_rows,target_words_per_added_row,seed,output
+random_10,21171,5742,1020,1020,180,42,data_fixed/random_10/chunks.tsv

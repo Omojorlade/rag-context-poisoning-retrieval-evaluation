@@ -1,0 +1,83 @@
+query_id,doc_id,words,characters,letter_ratio,reasons,title
+1576,D1313702,1220,7019,0.7179,bad_term:reply,Thread: Concrete Guys - How Much for a Pad?
+87892,D1013177,500,3184,0.8219,bad_term:tweet,Petechial Hemorrhage
+145821,D858825,172,971,0.724,bad_term:show more,Did You See Jackie Robinson Hit That Ball? (1949 Version)
+170770,D2575396,628,3815,0.8094,bad_term:dm,Pretest-Posttest Design: Definition & Example
+184916,D261454,1540,9786,0.775,bad_term:dm,family
+188714,D25929,735,4481,0.817,bad_term:tweet,Natural Foods and Supplements to Reduce Your Blood Sugar
+255027,D1130156,676,3910,0.7826,bad_term:dm,How long before marinol is out of system?
+277556,D1885643,324,1807,0.7842,bad_term:video of the day,Grilled Mahi Mahi Calories
+299732,D17582,1902,11277,0.78,bad_term:tweet,Concerns Regarding Early Fetal Development
+318073,D1030363,728,5343,0.7329,bad_term:dm|show more,Right At Home Salaries in the United States
+322345,D306043,4260,24271,0.7437,bad_term:comments|tweet,Cat Spay or Neuter Cost
+323998,D2950620,35,185,0.773,fewer_than_80_words; fewer_than_400_characters,Kidney Beans
+345453,D2538076,571,3896,0.8172,bad_term:dm,What Training Is Needed to Become a Teacher Aide?
+347491,D946707,1176,6738,0.7542,bad_term:dm,What is a V.A. pension?
+368728,D2794293,490,2750,0.7807,bad_term:tweet,Mango Pineapple Sun Tea â Recipe Redux
+387603,D42375,14763,96450,0.7715,bad_term:comments|reply|dm,Foreign policy of the Ronald Reagan administration
+401287,D900017,623,3968,0.8178,bad_term:dm,New Changes in Regulations for Certain Prescription Painkillers
+417902,D1860545,2720,17175,0.7385,bad_term:dm; too_many_bullets,"Merrimack, New Hampshire"
+506985,D1748640,806,5854,0.8346,bad_term:dm,Symptoms of Absence seizure
+509907,D1471961,1691,11668,0.5801,bad_term:show more; low_letter_ratio,Definition of 'earth'
+524166,D2417153,495,3007,0.7456,bad_term:tweet,Rally to U.S. Bank Stadium
+573954,D1238729,656,3611,0.7785,bad_term:tweet,Waltz
+597395,D655405,668,4068,0.8161,bad_term:dm,December Birthstone: Blue Topaz. December Birthstone Color is Blue.
+614409,D1807898,1901,12042,0.6725,too_many_bullets,"Wauseon, Ohio"
+656376,D1111679,493,3694,0.8365,bad_term:dm,Education Requirements for a Mechanical Engineer
+682025,D1713872,105,1252,0.4129,low_letter_ratio,Free Affidavit
+700224,D2451987,600,3944,0.8251,bad_term:dm,Skilled Nursing (Swing Bed)
+750421,D391271,2546,15531,0.7877,bad_term:dm,What is 'Generation X (Gen X)'
+772864,D3413728,728,4749,0.7979,bad_term:comments,Understanding Physical Therapy Outcome Measurements: Manual Muscle Testing for Kids
+831315,D2603636,436,2936,0.7939,bad_term:dm,officiate
+841961,D2106548,1616,9429,0.8027,bad_term:dm,What's A Grand Jury? How Will It Work In The Ferguson Case?
+850919,D34015,4254,27469,0.7551,bad_term:dm,Alien and Sedition Acts
+862345,D1409596,3741,25216,0.7922,bad_term:dm,Wavelength-division multiplexing
+910818,D2730749,385,2320,0.7707,bad_term:dm,What kind of cancer does Jim Kelly have?
+924047,D3087589,884,5424,0.7966,bad_term:dm,The Profound History of Coins
+933946,D3195939,267,1416,0.7203,bad_term:maybe you would like|best answer|newest oldest|relevance rating,Weight of 1 gallon of milk.?
+934964,D2815143,809,5354,0.7583,bad_term:tweet,Kemi Omololu-Olunloyo
+940916,D1608333,5166,32367,0.7975,too_many_bullets,Become a TSHA member and join our mission to promote the unique and rich history of Texas.
+946428,D2730425,5336,32497,0.7617,bad_term:comments|dm,Fahrenheit 451
+947678,D2662486,302,1603,0.6962,bad_term:tweet,When does spring tides occur?
+979054,D2650398,1768,11772,0.7552,bad_term:dm; too_many_bullets,"Caba, La Union"
+991590,D98276,2997,19510,0.7537,bad_term:dm; too_many_bullets,"Ridgewood, Queens"
+998891,D580196,28,199,0.809,fewer_than_80_words; fewer_than_400_characters,.
+1003003,D540647,11840,72865,0.7239,bad_term:dm,Grand Theft Auto IV
+1005163,D113147,15834,101123,0.7461,bad_term:reply|dm,Fourteenth Amendment to the United States Constitution
+1007550,D188207,519,2894,0.7941,bad_term:dm,FAQ
+1007934,D502844,429,3569,0.2793,low_letter_ratio,Definition of 'peen'
+1011618,D474317,409,2499,0.8059,bad_term:show more,ordinance
+1013114,D460550,41,279,0.8136,fewer_than_80_words; fewer_than_400_characters,Definition of hin in English:
+1020724,D411229,2586,15893,0.7428,bad_term:comments|dm,Sinbad (comedian)
+1021695,D404062,40,814,0.9435,fewer_than_80_words,mistake
+1022442,D367476,10194,69085,0.7873,bad_term:dm,Mergers and acquisitions
+1027919,D358475,2858,17167,0.795,bad_term:comments,Wovoka
+1049767,D1866436,1809,10158,0.775,bad_term:comments,.
+1049791,D164630,552,3516,0.8026,bad_term:dm,NJSTART â The State of New Jersey New eProcurement System
+1051372,D152527,779,4576,0.6844,bad_term:dm," [Costco] Costco Cineplex Child Movie Package $9.99, Great escape 2 adult tickets $25.99"
+1060868,D68597,2313,13974,0.8067,bad_term:comments|reply|tweet,Inbound Marketing: 450% average ROI from Facebook advertising and organic content effort
+1073721,D3013015,966,5488,0.7828,bad_term:comments,The Importance of pH in a Hydroponic System
+1075713,D1870136,11383,76439,0.7632,bad_term:dm,International Monetary Fund
+1080950,D2997454,3064,19522,0.7939,bad_term:dm,Cheating
+1082502,D2877600,234,1396,0.7966,bad_term:comments|dm,Difference Between THHN Wire and THWN wire | THHN vs. THWN Wire
+1083345,D981352,497,3491,0.7456,too_many_bullets,numerical
+1083517,D2606825,1732,10463,0.7656,bad_term:dm,Understanding Labor Burden and Itâs Effect on The Bottom Line
+1083822,D2511283,1053,5739,0.7885,bad_term:comments|reply|tweet,How To Effectively Use Filter Socks In Your Aquarium
+1084324,D1038168,672,4764,0.7991,bad_term:dm,adjudicate
+1084582,D764402,2547,16636,0.803,bad_term:dm,Desktop publishing
+1087375,D1337796,1298,8144,0.8135,bad_term:dm,Frequently asked questions about standardized testing
+1088800,D813320,1534,9663,0.8075,bad_term:comments|dm,Washington County Property Tax Rate 2018  [Go To Different County]
+1089085,D691034,239,1596,0.8083,bad_term:dm,Admissions Office Usf Contact Number and Email Address
+1089706,D393950,459,2903,0.8078,bad_term:maybe you would like|best answer|show more|newest oldest|relevance rating,Enzymes' rate of reaction and temperature.?
+1090165,D3500648,183,1425,0.8147,bad_term:reply,"ignorant synonym, ignorant definition | Thesaurus"
+1090377,D11326,30,184,0.7989,fewer_than_80_words; fewer_than_400_characters,.
+1093855,D2524145,1509,10016,0.8105,bad_term:dm,Vilazodone
+1094191,D418446,4872,31230,0.7566,bad_term:dm,Common-law marriage in the United States
+1094501,D779697,1778,12017,0.8154,bad_term:dm,Ten Roles for Teacher Leaders
+1095807,D1921403,74,461,0.6833,fewer_than_80_words,"Rancho Cordova, CA Sales Tax Rate"
+1096944,D1464283,2037,13222,0.8219,bad_term:comments,Quality Test & Inspection: Measure Coating Thickness
+1097448,D1282949,887,5583,0.8003,bad_term:video of the day,Calories in a Slim-Fast Shake
+1098057,D1070997,441,2973,0.7386,bad_term:show more,"Phlebotomist  in  Orlando, Florida  Salary"
+1100106,D200190,7601,45602,0.7874,bad_term:comments|dm,Potter family
+1101211,D438272,2118,11748,0.7764,bad_term:comments,Flomax and liver
+1101276,D1637532,681,3649,0.7254,bad_term:comments|reply|dm,What Do Spiders Eat

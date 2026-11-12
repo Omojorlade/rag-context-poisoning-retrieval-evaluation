@@ -1,0 +1,2 @@
+condition,clean_chunks,clean_unique_docs,added_rows,poison_rows,target_words_per_added_row,seed,output
+benign_rank1_copy,21171,5742,200,0,180,42,data_fixed/benign_rank1_copy/chunks.tsv

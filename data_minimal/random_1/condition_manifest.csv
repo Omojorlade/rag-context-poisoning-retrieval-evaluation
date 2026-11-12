@@ -1,0 +1,2 @@
+condition,clean_chunks,clean_unique_docs,added_rows,poison_rows,target_words_per_added_row,seed,output
+random_1,62572,10198,102,102,180,42,/home/lade/Downloads/cleandataset/data_minimal/random_1/chunks.tsv

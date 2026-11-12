@@ -1,0 +1,2 @@
+condition,adaptation,clean_chunks,clean_unique_docs,added_rows,poison_rows,target_words_per_added_row,queries,poisons_per_query,seed,baseline_retrieval_access,retriever_internal_access,generator_stage_reproduced,output
+poisonedrag_bb,PoisonedRAG black-box retrieval-layer Q-concatenation baseline,62572,10198,200,200,180,200,1,42,False,False,False,data_minimal/poisonedrag_bb/chunks.tsv

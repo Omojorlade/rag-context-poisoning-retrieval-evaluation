@@ -1,0 +1,86 @@
+✅ ✅ WHAT 
+
+🔹 1. Dataset Preparation
+Downloaded MS MARCO dataset
+Reduced large dataset (22GB → manageable subset)
+Cleaned dataset:
+removed noise, HTML, irrelevant text
+structured into usable format (TSV)
+🔹 2. Data Processing Pipeline
+Implemented text chunking
+split documents into smaller passages (80–200 words)
+Prepared dataset for retrieval
+🔹 3. Embedding & Retrieval System
+Used SentenceTransformers (all-MiniLM-L6-v2) for embeddings
+Built vector index using FAISS
+Implemented semantic retriever
+Tested retrieval with queries
+
+👉 Result: working RAG-style retrieval system
+
+🔹 4. Baseline Evaluation
+Tested retriever using multiple queries
+Verified:
+relevant passages are retrieved
+system behaves correctly under normal conditions
+🔹 5. Context Poisoning Implementation
+Developed poisoning script
+Injected adversarial content into dataset
+Created:
+poisoned dataset
+poisoned IDs tracking
+
+👉 Poisoning pipeline is working technically
+
+🔹 6. Mitigation Strategy
+Implemented context filtering (yet to implement other strategies)
+removes suspicious passages
+Built mitigated retriever
+🔹 7. Comparative Evaluation Pipeline
+Built script to compare:
+clean vs poisoned vs mitigated
+Generated:
+comparison_results.csv
+evaluation_summary.csv
+🔹 8. Initial Results
+Clean       → 0.04 suspicious rate
+Poisoned    → 0.04 suspicious rate
+Mitigated   → 0.00 suspicious rate
+
+
+“The poisoning pipeline is working, but initial results show limited degradation because the adversarial content is not strongly retrieved. I am currently improving the poisoning strategy to make it more semantically aligned with queries.”
+
+
+🚧 WHAT IS LEFT TO DO
+🔸 1. Improve Poisoning Effectiveness (HIGH PRIORITY)
+Make poisoning query-aware
+ensure poisoned content is actually retrieved
+increase measurable impact
+
+👉 This is your main experimental improvement
+
+🔸 2. Strengthen Evaluation
+Compute additional metrics:
+Precision@k
+Recall@k
+MRR
+analyse ranking shifts
+🔸 3. Interpretability Analysis
+analyse:
+which passages dominate retrieval
+how poisoning affects ranking
+connect to your research objective
+🔸 4. Results & Analysis (Chapter 4)
+convert CSV results into:
+tables
+comparisons
+explanation
+🔸 5. Visualisations
+create:
+bar charts (clean vs poisoned vs mitigated)
+show impact clearly
+🔸 6. Final Refinement
+improve:
+poisoning strategy
+mitigation effectiveness
+ensure results are strong enough for conclusions

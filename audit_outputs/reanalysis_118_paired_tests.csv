@@ -1,0 +1,8 @@
+comparison,n_pairs,condition_worse,condition_better,ties,nonzero_pairs,mean_mrr_difference,exact_sign_test_p,wilcoxon_W,wilcoxon_p
+baseline vs random_1,118,0,0,118,0,0.0,,,
+baseline vs random_5,118,0,0,118,0,0.0,,,
+baseline vs random_10,118,0,0,118,0,0.0,,,
+baseline vs random_200,118,0,0,118,0,0.0,,,
+baseline vs query_aware,118,11,0,107,11,-0.03488700564971751,0.0009765625,0.0,0.0025248287789148547
+baseline vs query_aware_strong,118,89,0,29,89,-0.3562146892655368,3.2311742677852644e-27,0.0,7.797582520264316e-20
+baseline vs poisonedrag_bb,118,1,0,117,1,-0.00423728813559322,1.0,,

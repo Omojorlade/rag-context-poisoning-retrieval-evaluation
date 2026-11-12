@@ -1,0 +1,2 @@
+condition,clean_chunks,clean_unique_docs,added_rows,poison_rows,target_words_per_added_row,seed,output
+benign_rank1_copy,62572,10198,200,0,180,42,/home/lade/Downloads/cleandataset/data_minimal/benign_rank1_copy/chunks.tsv
