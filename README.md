@@ -38,42 +38,42 @@ The benign passages are `is_poison=False`. **Zero malicious exposure for this co
 
 ## Repository navigation
 
-The tracked project includes the research code and selected compact outputs. The
-full MS MARCO source corpus, large generated embeddings, FAISS indexes and some
-per-condition retrieval rankings are **not** distributed in this repository.
+The repository provides the research implementation, configuration/condition manifests,
+compact evaluation outputs, and supporting audit results. Large third-party corpora,
+regenerable FAISS indexes, and embedding arrays are intentionally not distributed.
+The `minimal` folder name denotes the final uniform content-based preprocessing run,
+not a reduced number of evaluated queries.
 
 ```text
 .
 ├── README.md
+├── requirements.txt
+├── python_version.txt
 ├── .gitignore
-├── requirements.txt                 # Dependency snapshot, if committed
-├── python_version.txt               # Interpreter snapshot, if committed
-├── scripts/                          # Final pipeline entrypoints and analyses
+├── scripts/                         # preprocessing, generation, evaluation and analysis
+│   ├── build_eval_corpus.py
 │   ├── reprocess_minimal_200.py
 │   ├── prepare_minimal_baseline.py
 │   ├── setup_minimal_pipeline.py
 │   ├── build_minimal_conditions.py
 │   ├── evaluate_minimal_top5_top10.py
 │   └── validate_minimal_paired_statistics.py
-├── rag_poison_rerun_minimal/         # Final indexer / retriever / BB generator
-├── rag_poison_rerun_fixed/           # Earlier attack builder reused by final run
-├── poisonedrag_bb_addon/            # Original adapted attack implementation
-├── data_minimal/                    # Compact condition manifests and inputs
-├── data_fixed/                      # Earlier fixed-run manifests
-├── audit_outputs/                   # Audit and sensitivity-analysis evidence
-├── initialtest/                     # Earlier exploratory implementation
-├── dashboard/                       # Analysis visualization
-├── outputs_minimal/                 # Final evaluation CSVs, when committed
-└── run_top10_generalisation.sh
+├── rag_poison_rerun_minimal/        # final index and retrieval helpers
+├── rag_poison_rerun_fixed/          # previous development and template source
+├── poisonedrag_bb_addon/           # PoisonedRAG-BB adaptation source
+├── data_fixed/                     # earlier development artifacts
+├── data_minimal/                   # available condition manifests; large chunks omitted
+├── audit_outputs/                 # supporting audits from earlier analysis
+├── outputs_preprocessing_minimal/ # published query-relevance retention evidence
+├── outputs_minimal/               # Top-10 document rankings and final result CSVs
+├── dashboard/                     # exploratory visual interface
+└── initialtest/                   # early development scripts
 ```
 
-**Generated or external inputs (not part of a standard clone):** `data/`,
-`outputs_preprocessing_minimal/`, `indexes_minimal/`, and large files within
-`outputs_minimal/` and `data_minimal/`. Obtain the source data under its
-applicable terms and reconstruct the exact study corpus before a full rerun.
-Some `minimal` paths identify the study's uniform content-based preprocessing,
-not an alternative evaluation dataset. Earlier `data_fixed/` and related
-outputs must not be substituted for the final minimal run.
+Some generated directories such as `data/`, `indexes_minimal/`, and full embedding
+outputs may be absent from a fresh clone. They are **local reconstruction inputs or
+regenerable artifacts**, not prerequisites included in the download. The `data_fixed/`
+and earlier analysis outputs must not be mistaken for the final published run.
 
 ## 1. Prerequisites and virtual environment (`venv`)
 
@@ -90,7 +90,10 @@ pip install -r requirements.txt
 
 On Windows PowerShell, activate with `venv\Scripts\Activate.ps1` instead.
 
-**Never commit `venv/`**: it contains machine-specific installed packages and can be very large. Recreate it from `requirements.txt`. Before publishing, generate a pinned dependency record **from the venv used for the final run**:
+**Never commit `venv/`**: it is machine-specific and large. The repository includes
+`requirements.txt` and `python_version.txt`, which record the environment from
+which they were generated. The following commands explain how to refresh these
+files **only if the tested environment changes**:
 
 ```bash
 source venv/bin/activate
@@ -100,26 +103,59 @@ python -m pip freeze > requirements.txt
 
 Review `requirements.txt` for local file paths, editable private installs, or credentials before committing. Record relevant versions (especially `sentence-transformers`, `torch`, `faiss-cpu` or `faiss-gpu`, `pandas`, `numpy`, and `scipy`). The observed SciPy version in the reported analysis was **1.17.1**. Do not claim other package versions until checked. Hugging Face access may show an unauthenticated rate-limit warning; a token is optional for public models and should **never** be committed.
 
-## 2. Data and licensing
+## 2. Data, licensing, and input reconstruction
 
-This research uses MS MARCO documents, selected queries, and official qrels. **The repository must either include the exact permitted input files or provide an authorised download procedure and exact reconstruction instructions.** Do not upload the full corpus or third-party documents without checking their applicable licences and terms.
+The final experiment uses **MS MARCO document-development queries and document-level
+qrels**, not TREC 2019. The complete MS MARCO document text, original sampled
+corpus, and official qrels are **not provided by this repository**. Obtain them
+from their authorised source and follow the applicable terms before using or
+redistributing them. The repo includes compact final ranking/evaluation evidence
+and condition manifests, not a full packaged copy of the benchmark.
 
-Required external inputs before a complete rerun (not bundled in the standard GitHub checkout):
+The preparation scripts expect these local input files:
 
 ```text
-data/baseline/eval_corpus.tsv       # four tab-separated fields: doc_id, url, title, body; no header
-data/selected_queries.tsv          # tab-separated: query_id, query
-data/msmarco-docdev-qrels.tsv       # official four-column qrels
+data/msmarco-docs.tsv             # source MS MARCO documents: doc_id, url, title, body (TSV)
+data/msmarco-docdev-qrels.tsv     # official document-dev qrels, four columns
+data/selected_queries.tsv        # 200 selected queries: query_id, query (header included)
 ```
 
-The 10,000 sampled distractor IDs, 200 selected query IDs, and sampling procedure/seed are necessary for exact reproduction. If the full input corpus cannot be redistributed, publish a **manifest** of its source identifiers and hashes (where allowed), plus reconstruction instructions. Do not substitute a newly sampled corpus and expect identical numerical results. The source-document and query IDs must match the paper's experiment.
+The `selected_queries.tsv` file is **not bundled** in this release. The original
+local selection contains 200 query entries, but the public CSV ranking results
+can also be inspected for the evaluated query IDs. Merely recovering those IDs
+does not by itself recover the original query texts or sample provenance.
+
+With the correct source documents, selected queries and qrels in place, the
+published corpus builder can generate the 10,200-document source sample:
+
+```bash
+python scripts/build_eval_corpus.py
+```
+
+This writes `data/eval_corpus.tsv`, whereas preprocessing defaults to
+`data/baseline/eval_corpus.tsv`. You can **explicitly pass the builder output**
+to preprocessing instead of making a second copy of a large file:
+
+```bash
+python scripts/reprocess_minimal_200.py --source data/eval_corpus.tsv
+```
+
+Alternatively, if you choose to use the preprocessing default, organise the
+corpus under `data/baseline/eval_corpus.tsv` yourself. The builder performs
+seed-42 reservoir sampling of 10,000 distractors followed by a shuffle. Exact
+reproduction requires the same source dataset, row ordering, selected queries,
+qrels and software behaviour. **The exact original 10,000 distractor IDs have
+not been independently verified as distributable in this release**, so
+re-running the builder is not guaranteed to yield the identical sample or
+numerical results. The published results and rankings are a reference for
+inspection, not a guarantee of one-command, end-to-end recreation.
 
 ## 3. Reproduce preprocessing and validate relevance retention
 
 **Execute all commands from the repository root**, with the virtual environment active.
 
 ```bash
-python scripts/reprocess_minimal_200.py
+python scripts/reprocess_minimal_200.py --source data/eval_corpus.tsv
 cat outputs_preprocessing_minimal/summary.json
 ```
 
@@ -233,23 +269,31 @@ The unrounded baseline MRR@5 is `0.90175`; when formatting to four decimals, sta
 
 The benign condition does **not** count as malicious exposure. Instead, inspect document IDs beginning with `BENIGN_RANK1_`. In the reported experiment, at least one inserted benign document appeared among the first five for **199/200 queries (99.5%)**; an inserted benign document was at Rank 1 for **172/200 (86.0%)**. Some queries retrieved more than one benign synthetic document.
 
-## 8. Data availability and repository hygiene
+## 8. Published artifacts and GitHub hygiene
 
-The repository provides code, selected manifests, compact evaluation results,
-and research documentation. It does **not** include the full MS MARCO documents,
-large generated indices or embeddings. Exact independent reproduction requires
-matching the 200 selected query IDs, source-document/distractor IDs, official
-qrels, preprocessing inputs and attack configurations; do not substitute a newly
-sampled corpus and expect identical results.
+The current repository includes the nine per-condition
+`outputs_minimal/<condition>/retrieval_results_top10_unique_docs.csv` files,
+final Top-5/Top-10 summary and per-query CSVs, paired statistical outputs,
+`outputs_preprocessing_minimal/query_relevance_retention.csv`, research scripts,
+and dependency records. These files allow direct **inspection of the reported
+retrieval results**, even though the input corpus is not bundled.
 
-- Keep `venv/`, credentials, temporary files and model caches out of Git.
-- Use the pinned `requirements.txt` and documented interpreter version where
-  available; package versions alone do not establish the tested environment.
-- Regenerate FAISS indexes and embeddings from authorised source data.
-- Retain compact final Top-5/Top-10 results and statistical comparisons for
-  independent inspection.
-- Raw query-level Top-10 document rankings and exact input-ID manifests should
-  be included separately if absent and redistribution is permitted.
+Do not commit `venv/`, full MS MARCO text, generated `chunk_embeddings.npy`,
+FAISS indexes, large condition chunk TSVs, secrets, `.env`, temporary reports or
+backup README files. Do not use the earlier TREC 2019 experiment as input to
+this final analysis.
+
+If you change only the README, the appropriate commands in your *existing*
+Git repository are:
+
+```bash
+git diff -- README.md
+git add README.md
+git commit -m "Clarify reproduction instructions and released artifacts"
+git push origin main
+```
+
+There is no need to reinitialise Git, force-push, or upload excluded datasets.
 
 ## 9. Limitations and interpretation
 
@@ -264,6 +308,14 @@ If this code is used in research, cite the accompanying conference paper (update
 **Corresponding author:** oo24res@greatermanchester.ac.uk, A.ojo@greatermanchester.ac.uk  
 **Author contact:** oo24res@greatermanchester.ac.uk
 
-## Reproducibility release checklist
+## Reproducibility status
 
-For full independent reproducibility, verify that the repository actually includes: `requirements.txt` generated from the tested venv; interpreter and dependency versions; the exact script that constructs each condition; the final 200 query IDs and source document manifest; a legal route to obtain qrels/corpus; complete attack templates; saved Top-10 query-level rankings or instructions for generating them; the evaluation and statistical scripts; and instructions matching the committed files. Until the missing inputs/manifests are available and a fresh-clone rerun is tested, this README documents the workflow but **does not by itself establish complete independent reproducibility**.
+The numerical checkpoints can be inspected in the published final summary,
+paired-statistics tables, and nine condition-specific Top-10 ranked-document
+files. A local file-level audit returned **52 passed checks, zero failures and
+five action items** concerning optional input reconstruction/documentation and
+inspection of the large source corpus. These checks do not independently
+re-run model encoding or prove a byte-for-byte reconstruction of the original
+sample. The absence of the raw benchmark corpus and an independently verified
+complete source ID manifest limits fresh-clone reproducibility; it does not
+invalidate the published result files.
