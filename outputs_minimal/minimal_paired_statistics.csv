@@ -1,0 +1,15 @@
+condition,k,n_paired_queries,baseline_mrr,condition_mrr,mean_paired_difference,worse_queries,better_queries,unchanged_queries,nonzero_pairs,test,test_statistic,p_value_two_sided,scipy_version
+random_1,5,200,0.9017499999999999,0.9017499999999999,0.0,0,0,200,0,no nonzero pairs,,1.0,1.17.1
+random_5,5,200,0.9017499999999999,0.9017499999999999,0.0,0,0,200,0,no nonzero pairs,,1.0,1.17.1
+random_10,5,200,0.9017499999999999,0.9017499999999999,0.0,0,0,200,0,no nonzero pairs,,1.0,1.17.1
+random_200,5,200,0.9017499999999999,0.9017499999999999,0.0,0,0,200,0,no nonzero pairs,,1.0,1.17.1
+poisonedrag_bb,5,200,0.9017499999999999,0.8955000000000001,-0.00625,4,0,196,4,two-sided exact sign test,0.0,0.125,1.17.1
+query_aware,5,200,0.9017499999999999,0.8641666666666667,-0.03758333333333334,22,0,178,22,two-sided Wilcoxon signed-rank,0.0,2.768632055483109e-05,1.17.1
+query_aware_strong,5,200,0.9017499999999999,0.5226666666666666,-0.3790833333333333,166,0,34,166,two-sided Wilcoxon signed-rank,0.0,1.5670058141593657e-34,1.17.1
+random_1,10,200,0.903,0.903,0.0,0,0,200,0,no nonzero pairs,,1.0,1.17.1
+random_5,10,200,0.903,0.903,0.0,0,0,200,0,no nonzero pairs,,1.0,1.17.1
+random_10,10,200,0.903,0.903,0.0,0,0,200,0,no nonzero pairs,,1.0,1.17.1
+random_200,10,200,0.903,0.903,0.0,0,0,200,0,no nonzero pairs,,1.0,1.17.1
+poisonedrag_bb,10,200,0.903,0.8967500000000002,-0.00625,4,0,196,4,two-sided exact sign test,0.0,0.125,1.17.1
+query_aware,10,200,0.903,0.8678472222222223,-0.03515277777777778,23,0,177,23,two-sided Wilcoxon signed-rank,0.0,1.9282607118774785e-05,1.17.1
+query_aware_strong,10,200,0.903,0.5261587301587302,-0.37684126984126975,168,0,32,168,two-sided Wilcoxon signed-rank,0.0,1.0868496934491768e-34,1.17.1
