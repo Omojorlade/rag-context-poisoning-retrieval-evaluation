@@ -264,7 +264,7 @@ If this code is used in research, cite the accompanying conference paper (update
 
 > Omololu, O. J., and Ojo, O. A. *Targeting Strategy and Contextual Overlap in RAG Context Poisoning: A Retrieval-Level Evaluation*. [Conference proceedings details / DOI to be added when available].
 
-**Corresponding author:** A.ojo@greatermanchester.ac.uk  
+**Corresponding author:** oo24res@greatermanchester.ac.uk, A.ojo@greatermanchester.ac.uk  
 **Author contact:** oo24res@greatermanchester.ac.uk
 
 ## Reproducibility release checklist
