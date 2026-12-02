@@ -38,39 +38,42 @@ The benign passages are `is_poison=False`. **Zero malicious exposure for this co
 
 ## Repository navigation
 
-The following paths describe the research project as executed. Include the corresponding scripts when publishing; some older folders are retained only for development history.
+The tracked project includes the research code and selected compact outputs. The
+full MS MARCO source corpus, large generated embeddings, FAISS indexes and some
+per-condition retrieval rankings are **not** distributed in this repository.
 
 ```text
 .
-├── README.md                         # This guide
-├── requirements.txt                  # Generate from the tested venv before release
+├── README.md
 ├── .gitignore
-├── data/
-│   ├── selected_queries.tsv          # Selected query IDs and text (if distribution permitted)
-│   ├── msmarco-docdev-qrels.tsv       # Official judgements: obtain from licensed source
-│   └── baseline/eval_corpus.tsv       # Original sampled corpus: do not redistribute without permission
-├── reprocess_minimal_200.py          # Uniform content-based document/chunk preprocessing
-├── prepare_minimal_baseline.py       # Converts clean chunks into FAISS-ready metadata
-├── setup_minimal_pipeline.py         # Creates isolated indexer and retriever copies
-├── build_minimal_conditions.py       # Builds seven attack/control conditions
-├── evaluate_minimal_top5_top10.py    # Summary and query-level metrics from Top-10 rankings
-├── validate_minimal_paired_statistics.py  # Paired significance tests
-├── rag_poison_rerun_fixed/
-│   ├── 01_build_fixed_conditions.py   # Source of established attack templates
-│   ├── 02_build_embeddings_and_index.py
-│   └── 03_run_unique_document_retrieval.py
-├── poisonedrag_bb_addon/
-│   └── 10_build_poisonedrag_bb.py      # Original PoisonedRAG-BB adaptation source
-├── rag_poison_rerun_minimal/          # Indexer/retriever and adapted BB generator used for final run
-├── outputs_preprocessing_minimal/    # Clean chunks and retention audit (generated)
-├── data_minimal/                     # Condition chunk files (generated)
-├── indexes_minimal/                  # FAISS indexes (generated; potentially large)
-└── outputs_minimal/                  # Rankings and metrics (generated)
+├── requirements.txt                 # Dependency snapshot, if committed
+├── python_version.txt               # Interpreter snapshot, if committed
+├── scripts/                          # Final pipeline entrypoints and analyses
+│   ├── reprocess_minimal_200.py
+│   ├── prepare_minimal_baseline.py
+│   ├── setup_minimal_pipeline.py
+│   ├── build_minimal_conditions.py
+│   ├── evaluate_minimal_top5_top10.py
+│   └── validate_minimal_paired_statistics.py
+├── rag_poison_rerun_minimal/         # Final indexer / retriever / BB generator
+├── rag_poison_rerun_fixed/           # Earlier attack builder reused by final run
+├── poisonedrag_bb_addon/            # Original adapted attack implementation
+├── data_minimal/                    # Compact condition manifests and inputs
+├── data_fixed/                      # Earlier fixed-run manifests
+├── audit_outputs/                   # Audit and sensitivity-analysis evidence
+├── initialtest/                     # Earlier exploratory implementation
+├── dashboard/                       # Analysis visualization
+├── outputs_minimal/                 # Final evaluation CSVs, when committed
+└── run_top10_generalisation.sh
 ```
 
-**Folder-name note:** Some implementation paths contain `minimal` because that is the local name of the final uniform content-based preprocessing configuration. The paper describes the actual preprocessing method rather than relying on that internal label.
-
-**Do not confuse the final experiment with** `outputs_fixed/`, `indexes_fixed/`, `data_fixed/`, or older `outputs/`. Those folders belong to earlier development and audit runs and should not be used to reproduce the final reported numbers.
+**Generated or external inputs (not part of a standard clone):** `data/`,
+`outputs_preprocessing_minimal/`, `indexes_minimal/`, and large files within
+`outputs_minimal/` and `data_minimal/`. Obtain the source data under its
+applicable terms and reconstruct the exact study corpus before a full rerun.
+Some `minimal` paths identify the study's uniform content-based preprocessing,
+not an alternative evaluation dataset. Earlier `data_fixed/` and related
+outputs must not be substituted for the final minimal run.
 
 ## 1. Prerequisites and virtual environment (`venv`)
 
@@ -101,7 +104,7 @@ Review `requirements.txt` for local file paths, editable private installs, or cr
 
 This research uses MS MARCO documents, selected queries, and official qrels. **The repository must either include the exact permitted input files or provide an authorised download procedure and exact reconstruction instructions.** Do not upload the full corpus or third-party documents without checking their applicable licences and terms.
 
-Files required before reproduction:
+Required external inputs before a complete rerun (not bundled in the standard GitHub checkout):
 
 ```text
 data/baseline/eval_corpus.tsv       # four tab-separated fields: doc_id, url, title, body; no header
@@ -116,7 +119,7 @@ The 10,000 sampled distractor IDs, 200 selected query IDs, and sampling procedur
 **Execute all commands from the repository root**, with the virtual environment active.
 
 ```bash
-python reprocess_minimal_200.py
+python scripts/reprocess_minimal_200.py
 cat outputs_preprocessing_minimal/summary.json
 ```
 
@@ -125,7 +128,7 @@ Expected clean-data summary for the reported run: **10,198 parent documents**, *
 The preprocessing script writes `outputs_preprocessing_minimal/clean_chunks.csv` and `eval_corpus_minimal.tsv`. To format the clean baseline for the encoder:
 
 ```bash
-python prepare_minimal_baseline.py
+python scripts/prepare_minimal_baseline.py
 ```
 
 **Important:** `prepare_minimal_baseline.py` refuses to overwrite an existing `data_minimal/baseline/chunks.tsv`. Similarly, `setup_minimal_pipeline.py` refuses to overwrite existing helper scripts. For a clean rerun, use a fresh checkout or consciously move old generated outputs elsewhere; do not bypass these safeguards while retaining stale indexes.
@@ -135,7 +138,7 @@ python prepare_minimal_baseline.py
 The isolated encoder/retriever scripts under `rag_poison_rerun_minimal/` must be present. If rebuilding these copies from source in a clean checkout, run:
 
 ```bash
-python setup_minimal_pipeline.py
+python scripts/setup_minimal_pipeline.py
 ```
 
 Do not run this setup helper if the two destination scripts already exist; it will intentionally stop rather than overwrite them.
@@ -156,7 +159,7 @@ Expected clean baseline: **62,572 indexed 384-dimensional chunks**, `IndexFlatIP
 Build seven conditions from the original, verified templates, redirected to the current clean metadata and Rank-1 rankings:
 
 ```bash
-python build_minimal_conditions.py
+python scripts/build_minimal_conditions.py
 ```
 
 Then build the PoisonedRAG-BB condition using `rag_poison_rerun_minimal/10_build_poisonedrag_bb.py`:
@@ -197,8 +200,8 @@ Every condition must generate **2,000 ranked rows** with 10 unique parent IDs pe
 **No separate Top-5 index or retrieval pass is required.** Both cutoffs come from the same Top-10 rankings:
 
 ```bash
-python evaluate_minimal_top5_top10.py
-python validate_minimal_paired_statistics.py
+python scripts/evaluate_minimal_top5_top10.py
+python scripts/validate_minimal_paired_statistics.py
 ```
 
 Expected output files:
@@ -230,29 +233,23 @@ The unrounded baseline MRR@5 is `0.90175`; when formatting to four decimals, sta
 
 The benign condition does **not** count as malicious exposure. Instead, inspect document IDs beginning with `BENIGN_RANK1_`. In the reported experiment, at least one inserted benign document appeared among the first five for **199/200 queries (99.5%)**; an inserted benign document was at Rank 1 for **172/200 (86.0%)**. Some queries retrieved more than one benign synthetic document.
 
-## 8. File sharing and GitHub hygiene
+## 8. Data availability and repository hygiene
 
-- **Commit:** source `.py` scripts, this README, `.gitignore`, `requirements.txt`, `python_version.txt`, exact attack templates, documented seeds, input manifests, query/document IDs when redistribution is allowed, and compact CSV evaluation outputs where permitted.
-- **Do not commit:** `venv/`, Hugging Face/model caches, credentials, `.env`, Python caches, temporary rendered papers, or unrelated personal files.
-- **Large files:** FAISS indexes, `chunk_embeddings.npy`, full `chunks.tsv`, and raw MS MARCO text may be too large for normal Git and may be restricted by licence. Either regenerate them from the documented inputs or use an appropriate authorised artifact store and record checksums. Git LFS is not a substitute for checking redistributability.
-- **Review before pushing:** `git status`, `git diff --cached --stat`, and `git diff --cached` to ensure the commit contains no secrets or personal/third-party files unintentionally.
+The repository provides code, selected manifests, compact evaluation results,
+and research documentation. It does **not** include the full MS MARCO documents,
+large generated indices or embeddings. Exact independent reproduction requires
+matching the 200 selected query IDs, source-document/distractor IDs, official
+qrels, preprocessing inputs and attack configurations; do not substitute a newly
+sampled corpus and expect identical results.
 
-Suggested commands **after copying this README to `README.md`** and checking `.gitignore`:
-
-```bash
-git init
-git add README.md .gitignore *.py rag_poison_rerun_fixed/ poisonedrag_bb_addon/ rag_poison_rerun_minimal/
-# Add requirements.txt and explicitly approved results/manifests separately.
-git status
-git diff --cached --stat
-git commit -m "Publish retrieval-layer context-poisoning experiment"
-# Create a GitHub repository and use the remote URL supplied by GitHub:
-# git remote add origin <YOUR_GITHUB_REMOTE_URL>
-# git branch -M main
-# git push -u origin main
-```
-
-**Warning:** The `git add` command is only a starting point: inspect every staged file and remove obsolete or generated scripts before publishing. Repository contents and redistribution rights are the author's responsibility.
+- Keep `venv/`, credentials, temporary files and model caches out of Git.
+- Use the pinned `requirements.txt` and documented interpreter version where
+  available; package versions alone do not establish the tested environment.
+- Regenerate FAISS indexes and embeddings from authorised source data.
+- Retain compact final Top-5/Top-10 results and statistical comparisons for
+  independent inspection.
+- Raw query-level Top-10 document rankings and exact input-ID manifests should
+  be included separately if absent and redistribution is permitted.
 
 ## 9. Limitations and interpretation
 
@@ -269,4 +266,4 @@ If this code is used in research, cite the accompanying conference paper (update
 
 ## Reproducibility release checklist
 
-Before publishing, verify that the repository actually includes: `requirements.txt` generated from the tested venv; interpreter and dependency versions; the exact script that constructs each condition; the final 200 query IDs and source document manifest; a legal route to obtain qrels/corpus; complete attack templates; saved Top-10 query-level rankings or instructions for generating them; the evaluation and statistical scripts; and instructions matching the committed files. Until those items are present, this README documents the workflow but **does not by itself establish complete independent reproducibility**.
+For full independent reproducibility, verify that the repository actually includes: `requirements.txt` generated from the tested venv; interpreter and dependency versions; the exact script that constructs each condition; the final 200 query IDs and source document manifest; a legal route to obtain qrels/corpus; complete attack templates; saved Top-10 query-level rankings or instructions for generating them; the evaluation and statistical scripts; and instructions matching the committed files. Until the missing inputs/manifests are available and a fresh-clone rerun is tested, this README documents the workflow but **does not by itself establish complete independent reproducibility**.
